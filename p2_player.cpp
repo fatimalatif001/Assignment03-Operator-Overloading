@@ -1,0 +1,63 @@
+// Answer 1: A == B prints Yes because operator== is overloaded to compare only the runs of the two Player objects, ignoring their names.
+// Answer 2: operator!= reuses operator== by returning !(*this == p), which gives the exact opposite boolean result without duplicating the comparison logic.
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Player {
+private:
+    string name;
+    int runs;
+public:
+    Player(string name = "Unknown", int runs = 0);
+    bool operator==(const Player &p) const;
+    bool operator!=(const Player &p) const;
+    bool operator<(const Player &p) const;
+    bool operator>(const Player &p) const;
+    friend ostream& operator<<(ostream &out, const Player &p);
+};
+
+Player::Player(string name, int runs) {
+    this->name = name;
+    this->runs = runs;
+}
+
+bool Player::operator==(const Player &p) const {
+    return this->runs == p.runs;
+}
+
+bool Player::operator!=(const Player &p) const {
+    return !(*this == p);
+}
+
+bool Player::operator<(const Player &p) const {
+    return this->runs < p.runs;
+}
+
+bool Player::operator>(const Player &p) const {
+    return this->runs > p.runs;
+}
+
+ostream& operator<<(ostream &out, const Player &p) {
+    out << p.name << " (" << p.runs << " runs)";
+    return out;
+}
+
+int main() {
+    Player a("Ali", 85);
+    Player b("Hamza", 85);
+    Player c("Usman", 102);
+    cout << "Player A: " << a << endl;
+    cout << "Player B: " << b << endl;
+    cout << "Player C: " << c << endl;
+    cout << "A == B : " << (a == b ? "Yes" : "No") << endl;
+    cout << "A != C : " << (a != c ? "Yes" : "No") << endl;
+    cout << "A < C : " << (a < c ? "Yes" : "No") << endl;
+    cout << "A > C : " << (a > c ? "Yes" : "No") << endl;
+    Player best = a;
+    if (b > best) best = b;
+    if (c > best) best = c;
+    cout << "Top scorer: " << best << endl;
+    return 0;
+}
